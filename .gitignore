@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.env
+.env.local
+.env.*.local
+data/
+storage/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+next-env.d.ts
+tsconfig.tsbuildinfo
