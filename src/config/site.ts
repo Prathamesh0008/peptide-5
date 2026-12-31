@@ -13,7 +13,7 @@ export const siteConfig = {
   description:
     "Nila Assay is a standalone fictional analytical-standards storefront demo for India in INR, featuring batch lookup, watermarked sample PDFs and pack-price comparison.",
   port: 3004,
-  baseUrl: process.env.SITE_URL || "http://127.0.0.1:3004",
+  baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3004"),
   locale: "en-IN",
   currency: "INR" as const,
   demoBadge: "DEMO LEDGER · WATERMARKED SAMPLE CERTIFICATES",

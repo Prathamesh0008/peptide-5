@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import Database from "better-sqlite3";
-import { getDatabasePath } from "./env";
+import { getDatabasePath, isLiveMode, isServerless } from "./env";
 import { runMigrations } from "./schema";
+import { seedDatabase } from "./seed-data";
 
 let cachedDb: Database.Database | null = null;
 let cachedPath: string | null = null;
@@ -20,6 +21,17 @@ export function getDb(): Database.Database {
   db.pragma("busy_timeout = 5000");
 
   runMigrations(db);
+
+  // On ephemeral serverless environments (e.g. Vercel /tmp), initialize demo
+  // inventory automatically when the fresh container DB is empty.
+  if (isServerless() && !isLiveMode()) {
+    const row = db
+      .prepare("SELECT COUNT(*) as c FROM categories")
+      .get() as { c: number };
+    if (row.c === 0) {
+      seedDatabase(db);
+    }
+  }
 
   cachedDb = db;
   cachedPath = dbPath;

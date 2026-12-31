@@ -1,4 +1,12 @@
+import os from "node:os";
 import path from "node:path";
+
+export function isServerless(): boolean {
+  return (
+    process.env.VERCEL === "1" ||
+    Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME)
+  );
+}
 
 export function isLiveMode(): boolean {
   return process.env.APP_MODE === "live";
@@ -11,24 +19,42 @@ export function isFeesDisabledForTest(): boolean {
 }
 
 export function getDatabasePath(): string {
-  const configured = process.env.DATABASE_PATH || "./data/nila-assay.sqlite";
-  return path.isAbsolute(configured)
-    ? configured
-    : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
+  const configured = process.env.DATABASE_PATH;
+  if (configured) {
+    return path.isAbsolute(configured)
+      ? configured
+      : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
+  }
+  if (isServerless()) {
+    return path.join(os.tmpdir(), "nila-assay-data", "nila-assay.sqlite");
+  }
+  return path.resolve(/*turbopackIgnore: true*/ process.cwd(), "./data/nila-assay.sqlite");
 }
 
 export function getOutboxDir(): string {
-  const configured = process.env.OUTBOX_DIR || "./storage/outbox";
-  return path.isAbsolute(configured)
-    ? configured
-    : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
+  const configured = process.env.OUTBOX_DIR;
+  if (configured) {
+    return path.isAbsolute(configured)
+      ? configured
+      : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
+  }
+  if (isServerless()) {
+    return path.join(os.tmpdir(), "nila-assay-storage", "outbox");
+  }
+  return path.resolve(/*turbopackIgnore: true*/ process.cwd(), "./storage/outbox");
 }
 
 export function getDocumentsDir(): string {
-  const configured = process.env.DOCUMENTS_DIR || "./storage/documents";
-  return path.isAbsolute(configured)
-    ? configured
-    : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
+  const configured = process.env.DOCUMENTS_DIR;
+  if (configured) {
+    return path.isAbsolute(configured)
+      ? configured
+      : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
+  }
+  if (isServerless()) {
+    return path.join(os.tmpdir(), "nila-assay-storage", "documents");
+  }
+  return path.resolve(/*turbopackIgnore: true*/ process.cwd(), "./storage/documents");
 }
 
 export function getAppSecret(): string {
@@ -43,7 +69,13 @@ export function getAppSecret(): string {
 }
 
 export function getSiteUrl(): string {
-  return (process.env.SITE_URL || "http://127.0.0.1:3004").replace(/\/+$/, "");
+  if (process.env.SITE_URL) {
+    return process.env.SITE_URL.replace(/\/+$/, "");
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`.replace(/\/+$/, "");
+  }
+  return "http://127.0.0.1:3004";
 }
 
 export function getCookiePrefix(): string {

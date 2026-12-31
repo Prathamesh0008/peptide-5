@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["better-sqlite3", "sharp", "pdf-lib"],
+  outputFileTracingIncludes: {
+    "/**": [
+      "./node_modules/better-sqlite3/prebuilds/linux-*.node",
+      "./node_modules/better-sqlite3/prebuilds/linuxmusl-*.node",
+    ],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

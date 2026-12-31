@@ -18,7 +18,7 @@ export default function ErrorPage({
         Something went wrong loading this view
       </h1>
       <p className="mt-3 text-sm text-indigo-muted">
-        {error.message || "An unexpected error occurred in the local demo server."}
+        {error.message || "An unexpected error occurred in the local demo server."}{error.digest ? ` (Ref: ${error.digest})` : ""}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <button
