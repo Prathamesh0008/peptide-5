@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Deep midnight-navy + royal indigo + layered glass palette (indigopeptides.in style) */
-  --color-paper: #070b14;
-  --color-lilac: #10182b;
-  --color-lilac-deep: #1e2a4a;
-  --color-rule: rgba(148, 163, 210, 0.18);
+  /* Deep midnight navy + electric royal blue + vivid category tiles (indigopeptides.in visual architecture) */
+  --color-paper: #030816;
+  --color-lilac: #0b1224;
+  --color-lilac-deep: #142040;
+  --color-rule: rgba(148, 163, 210, 0.14);
   --color-indigo: #f5f7ff;
-  --color-indigo-soft: #c7d2fe;
-  --color-indigo-brand: #4f46e5;
-  --color-indigo-muted: #9aa7c7;
-  --color-ink-muted: #9aa7c7;
+  --color-indigo-soft: #93b4ff;
+  --color-indigo-brand: #1a3cff;
+  --color-indigo-muted: #94a3c4;
+  --color-ink-muted: #94a3c4;
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-work-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -27,6 +27,9 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-paper);
     color: var(--color-indigo);
@@ -36,62 +39,75 @@
     overflow-x: clip;
   }
   :focus-visible {
-    outline: 2px solid #818cf8;
+    outline: 2px solid #60a5fa;
     outline-offset: 2px;
   }
   input, select, textarea {
-    background-color: #0d1424;
+    background-color: #0b1224;
     color: #f5f7ff;
   }
 }
 
+/* Layered dark glass surfaces */
 .glass-nav {
-  background: rgba(7, 11, 20, 0.92);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(148, 163, 210, 0.14);
+  background: rgba(3, 8, 22, 0.94);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(148, 163, 210, 0.12);
 }
 
 .glass-surface {
-  background: rgba(14, 21, 37, 0.68);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(148, 163, 210, 0.2);
+  background: rgba(11, 18, 36, 0.78);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(148, 163, 210, 0.18);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 20px 48px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 56px rgba(0, 0, 0, 0.5);
 }
 
 .glass-card {
-  background: rgba(12, 18, 34, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(148, 163, 210, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: rgba(11, 18, 36, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(148, 163, 210, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(199, 210, 254, 0.24);
+  border: 1px solid rgba(148, 163, 210, 0.22);
 }
 
+/* Hero royal-blue studio spotlight matching indigopeptides.in */
+.hero-indigo {
+  background:
+    radial-gradient(ellipse 60% 70% at 72% 48%, rgba(26, 60, 255, 0.42) 0%, rgba(16, 42, 160, 0.2) 44%, transparent 74%),
+    linear-gradient(180deg, #061030 0%, #030816 100%);
+}
+
+/* Subtle glass sheen across solid vibrant periodic-table category tiles */
+.tile-royal   { background: linear-gradient(145deg, #1d4ed8 0%, #10329e 100%); }
+.tile-crimson { background: linear-gradient(145deg, #dc2626 0%, #991b1b 100%); }
+.tile-copper  { background: linear-gradient(145deg, #b45309 0%, #7c2d12 100%); }
+.tile-orange  { background: linear-gradient(145deg, #ea580c 0%, #c2410c 100%); }
+.tile-gold    { background: linear-gradient(145deg, #ca8a04 0%, #854d0e 100%); }
+.tile-teal    { background: linear-gradient(145deg, #0f766e 0%, #115e59 100%); }
+.tile-rose    { background: linear-gradient(145deg, #db2777 0%, #9d174d 100%); }
+.tile-slate   { background: linear-gradient(145deg, #475569 0%, #334155 100%); }
+
 .ambient-indigo {
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.42) 0%, rgba(124, 58, 237, 0.18) 42%, transparent 74%);
-  filter: blur(64px);
+  background: radial-gradient(circle, rgba(26, 60, 255, 0.42) 0%, rgba(59, 130, 246, 0.16) 45%, transparent 74%);
+  filter: blur(68px);
 }
 
 .ambient-violet {
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.26) 0%, rgba(79, 70, 229, 0.1) 50%, transparent 74%);
-  filter: blur(72px);
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.24) 0%, rgba(26, 60, 255, 0.08) 50%, transparent 74%);
+  filter: blur(76px);
 }
 
-.tabular-nums { font-variant-numeric: tabular-nums; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

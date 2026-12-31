@@ -1,26 +1,41 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/ui/Accordion";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { BatchLookupSection } from "@/features/documents/BatchLookupSection";
+import { faqGroups } from "@/content/site-content";
+import { CertificatesGrid } from "@/features/documents/CertificatesGrid";
 import { LabResultsClient } from "@/features/documents/LabResultsClient";
 import { getAllBatchDocuments } from "@/server/queries";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Certificates & Batch Lookup" };
+export const metadata: Metadata = { title: "Certificates of analysis" };
 
+/* Exact indigopeptides.in/certificates layout */
 export default function CertificatesPage() {
   const docs = getAllBatchDocuments();
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-12">
+    <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
       <div>
         <Breadcrumbs items={[{ label: "Certificates" }]} />
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">Watermarked Sample PDFs</p>
-        <h1 className="mt-2 font-serif text-5xl text-indigo sm:text-5xl">Batch certificates directory</h1>
-        <p className="mt-2 mb-8 max-w-2xl text-base text-ink-muted">
-          Search by product code or lot ID to expand an accessible preview and download the watermarked sample PDF.
-        </p>
-        <BatchLookupSection documents={docs} />
+        <div className="mb-8 max-w-2xl space-y-2">
+          <h1 className="font-sans text-5xl font-bold tracking-tight text-white">
+            Certificates of analysis
+          </h1>
+          <p className="text-base text-indigo-muted">
+            Every indexed standard lists its synthetic batch code, issued date, and watermarked sample PDF status honestly.
+          </p>
+        </div>
+        <CertificatesGrid documents={docs} />
       </div>
-      <LabResultsClient documents={docs} />
-    </section>
+
+      <section className="space-y-8 border-t border-rule pt-12">
+        <h2 className="font-sans text-2xl font-bold text-white">Request a missing sample copy</h2>
+        <LabResultsClient documents={docs} />
+      </section>
+
+      <section className="max-w-4xl space-y-8 border-t border-rule pt-12">
+        <h2 className="font-sans text-2xl font-bold text-white">Certificate questions</h2>
+        <Accordion items={faqGroups.flatMap((g) => g.items)} idPrefix="nl-coa-faq" />
+      </section>
+    </div>
   );
 }

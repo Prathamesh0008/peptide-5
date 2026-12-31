@@ -1,57 +1,30 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { CatalogueBrowser } from "@/features/catalogue/CatalogueBrowser";
+import { GroupedCatalogue } from "@/features/catalogue/GroupedCatalogue";
 import { getCategories, getProducts } from "@/server/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Shop Catalogue",
-  description: "Browse fictional Nila Assay research-peptide reference packs in INR.",
+  title: "All Research Standards",
+  description: "Browse Nila Assay reference standards grouped by category in INR.",
 };
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const q = typeof sp.q === "string" ? sp.q : "";
-  const category = typeof sp.category === "string" ? sp.category : "";
-  const inStockOnly = sp.inStock === "true";
-  const sortParam = typeof sp.sort === "string" ? sp.sort : "featured";
-  const sort =
-    sortParam === "price_asc" ||
-    sortParam === "price_desc" ||
-    sortParam === "name_asc"
-      ? sortParam
-      : "featured";
-
-  const products = getProducts({
-    search: q,
-    categorySlug: category || undefined,
-    inStockOnly,
-    sort,
-  });
+export default function ShopPage() {
+  const products = getProducts();
   const categories = getCategories();
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Breadcrumbs items={[{ label: "Shop" }]} />
-      <div className="mb-8 max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo">
-          Demo Catalogue · INR
-        </p>
-        <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-indigo sm:text-5xl">
-          All reference packs
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: "All standards" }]} />
+      <div className="mb-8 max-w-2xl space-y-2">
+        <h1 className="font-sans text-5xl font-bold tracking-tight text-white">
+          All research standards
         </h1>
-        <p className="mt-2 text-base text-indigo-muted">
-          Filter by collection, stock status or search by SKU and lot code. Switch pack sizes directly on each card.
+        <p className="text-base text-indigo-muted">
+          {products.length} standards in {categories.length} research areas. Prices include GST; every active batch links directly to its sample certificate.
         </p>
       </div>
-      <Suspense fallback={<p className="text-base text-indigo-muted">Loading catalogue…</p>}>
-        <CatalogueBrowser products={products} categories={categories} />
-      </Suspense>
+      <GroupedCatalogue products={products} categories={categories} />
     </section>
   );
 }
