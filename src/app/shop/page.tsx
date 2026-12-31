@@ -42,14 +42,14 @@ export default async function ShopPage({
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo">
           Demo Catalogue · INR
         </p>
-        <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-indigo sm:text-4xl">
+        <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-indigo sm:text-5xl">
           All reference packs
         </h1>
-        <p className="mt-2 text-sm text-indigo-muted">
+        <p className="mt-2 text-base text-indigo-muted">
           Filter by collection, stock status or search by SKU and lot code. Switch pack sizes directly on each card.
         </p>
       </div>
-      <Suspense fallback={<p className="text-sm text-indigo-muted">Loading catalogue…</p>}>
+      <Suspense fallback={<p className="text-base text-indigo-muted">Loading catalogue…</p>}>
         <CatalogueBrowser products={products} categories={categories} />
       </Suspense>
     </section>

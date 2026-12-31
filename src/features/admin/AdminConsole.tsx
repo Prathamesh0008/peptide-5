@@ -137,11 +137,11 @@ export function AdminConsole({
           { label: "Orders", value: orders.length },
           { label: "Open enquiries", value: enquiries.filter((e) => e.status !== "resolved").length },
         ].map((stat) => (
-          <div key={stat.label} className="border border-rule bg-white p-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-indigo-muted">
+          <div key={stat.label} className="border border-rule bg-lilac p-4">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-indigo-muted">
               {stat.label}
             </p>
-            <p className="mt-1 font-serif text-3xl font-semibold tabular-nums text-indigo">
+            <p className="mt-1 font-serif text-2xl font-semibold tabular-nums text-indigo">
               {stat.value}
             </p>
           </div>
@@ -149,12 +149,12 @@ export function AdminConsole({
       </div>
 
       {feedback ? (
-        <p role="status" className="border border-indigo/40 bg-lilac/60 px-4 py-3 text-sm font-medium text-indigo">
+        <p role="status" className="border border-indigo/40 bg-lilac/60 px-4 py-4 text-base font-medium text-indigo">
           {feedback}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2 border-b border-rule pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-rule pb-4">
         {(
           [
             ["inventory", "Products & Stock"],
@@ -171,7 +171,7 @@ export function AdminConsole({
             className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] ${
               tab === id
                 ? "bg-indigo text-lilac"
-                : "border border-rule bg-white text-indigo hover:border-indigo"
+                : "border border-rule bg-lilac text-indigo hover:border-indigo"
             }`}
           >
             {label}
@@ -182,10 +182,10 @@ export function AdminConsole({
       {tab === "inventory" ? (
         <div className="space-y-4">
           {products.map((product) => (
-            <div key={product.id} className="border border-rule bg-white p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
+            <div key={product.id} className="border border-rule bg-lilac p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-4">
                 <div>
-                  <h2 className="font-serif text-lg font-semibold text-indigo">
+                  <h2 className="font-serif text-base font-semibold text-indigo">
                     {product.name}
                   </h2>
                   <p className="font-mono text-xs text-indigo-muted">
@@ -193,14 +193,14 @@ export function AdminConsole({
                   </p>
                 </div>
               </div>
-              <div className="mt-3 overflow-x-auto">
+              <div className="mt-4 overflow-x-auto">
                 <table className="min-w-full text-left text-xs">
                   <thead className="font-mono uppercase text-indigo-muted">
                     <tr>
-                      <th className="py-2 pr-3">SKU</th>
-                      <th className="py-2 pr-3">Label</th>
-                      <th className="py-2 pr-3">Price (₹)</th>
-                      <th className="py-2 pr-3">Stock</th>
+                      <th className="py-2 pr-4">SKU</th>
+                      <th className="py-2 pr-4">Label</th>
+                      <th className="py-2 pr-4">Price (₹)</th>
+                      <th className="py-2 pr-4">Stock</th>
                       <th className="py-2 text-right">Action</th>
                     </tr>
                   </thead>
@@ -219,7 +219,7 @@ export function AdminConsole({
       {tab === "orders" ? (
         <div className="space-y-4">
           {orders.length === 0 ? (
-            <p className="border border-rule bg-white p-8 text-sm text-indigo-muted">
+            <p className="border border-rule bg-lilac p-8 text-base text-indigo-muted">
               No demo orders yet.
             </p>
           ) : (
@@ -232,13 +232,13 @@ export function AdminConsole({
 
       {tab === "documents" ? (
         <div className="space-y-6">
-          <form onSubmit={saveDocument} className="grid grid-cols-1 gap-4 border border-rule bg-white p-6 sm:grid-cols-2">
+          <form onSubmit={saveDocument} className="grid grid-cols-1 gap-4 border border-rule bg-lilac p-6 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold">Product</label>
               <select
                 value={docProductId}
                 onChange={(e) => setDocProductId(e.target.value)}
-                className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm"
+                className="mt-1 w-full border border-rule bg-paper px-4 py-2 text-base"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -254,7 +254,7 @@ export function AdminConsole({
                 value={docBatchCode}
                 onChange={(e) => setDocBatchCode(e.target.value)}
                 placeholder="NLA-2699-A"
-                className="mt-1 w-full border border-rule bg-paper px-3 py-2 font-mono text-sm"
+                className="mt-1 w-full border border-rule bg-paper px-4 py-2 font-mono text-base"
               />
             </div>
             <div>
@@ -264,7 +264,7 @@ export function AdminConsole({
                 onChange={(e) =>
                   setDocStatus(e.target.value as "available" | "missing" | "archived")
                 }
-                className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm"
+                className="mt-1 w-full border border-rule bg-paper px-4 py-2 text-base"
               >
                 <option value="available">available</option>
                 <option value="missing">missing</option>
@@ -278,7 +278,7 @@ export function AdminConsole({
                 required
                 value={docDate}
                 onChange={(e) => setDocDate(e.target.value)}
-                className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm"
+                className="mt-1 w-full border border-rule bg-paper px-4 py-2 text-base"
               />
             </div>
             <div className="sm:col-span-2">
@@ -286,36 +286,36 @@ export function AdminConsole({
               <input
                 value={docSummary}
                 onChange={(e) => setDocSummary(e.target.value)}
-                className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm"
+                className="mt-1 w-full border border-rule bg-paper px-4 py-2 text-base"
               />
             </div>
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="bg-indigo px-5 py-2.5 text-xs font-semibold text-lilac"
+                className="bg-indigo px-6 py-2 text-xs font-semibold text-lilac"
               >
                 Associate batch document
               </button>
             </div>
           </form>
 
-          <div className="overflow-x-auto border border-rule bg-white">
+          <div className="overflow-x-auto border border-rule bg-lilac">
             <table className="min-w-full divide-y divide-rule text-left text-xs">
               <thead className="bg-lilac/50 font-mono uppercase text-indigo-muted">
                 <tr>
-                  <th className="px-4 py-2.5">Batch</th>
-                  <th className="px-4 py-2.5">Product</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5">Issued</th>
+                  <th className="px-4 py-2">Batch</th>
+                  <th className="px-4 py-2">Product</th>
+                  <th className="px-4 py-2">Status</th>
+                  <th className="px-4 py-2">Issued</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-rule">
                 {initialDocuments.map((d) => (
                   <tr key={d.id}>
-                    <td className="px-4 py-2.5 font-mono font-semibold">{d.batchCode}</td>
-                    <td className="px-4 py-2.5">{d.productName}</td>
-                    <td className="px-4 py-2.5 uppercase">{d.status}</td>
-                    <td className="px-4 py-2.5 font-mono">{d.issuedDate}</td>
+                    <td className="px-4 py-2 font-mono font-semibold">{d.batchCode}</td>
+                    <td className="px-4 py-2">{d.productName}</td>
+                    <td className="px-4 py-2 uppercase">{d.status}</td>
+                    <td className="px-4 py-2 font-mono">{d.issuedDate}</td>
                   </tr>
                 ))}
               </tbody>
@@ -325,16 +325,16 @@ export function AdminConsole({
       ) : null}
 
       {tab === "enquiries" ? (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {enquiries.length === 0 ? (
-            <p className="border border-rule bg-white p-8 text-sm text-indigo-muted">
+            <p className="border border-rule bg-lilac p-8 text-base text-indigo-muted">
               No enquiries, callbacks, batch requests or restock alerts yet.
             </p>
           ) : (
             enquiries.map((enq) => (
-              <div key={enq.id} className="flex flex-wrap items-start justify-between gap-4 border border-rule bg-white p-4 text-sm">
+              <div key={enq.id} className="flex flex-wrap items-start justify-between gap-4 border border-rule bg-lilac p-4 text-base">
                 <div>
-                  <p className="font-mono text-[11px] uppercase text-indigo">
+                  <p className="font-mono text-xs uppercase text-indigo">
                     {enq.type} · {enq.status}
                   </p>
                   <p className="mt-0.5 font-semibold text-indigo">
@@ -352,7 +352,7 @@ export function AdminConsole({
                       key={st}
                       type="button"
                       onClick={() => updateEnquiry(enq.id, st)}
-                      className={`px-2.5 py-1 text-[11px] font-semibold uppercase ${
+                      className={`px-2 py-1 text-xs font-semibold uppercase ${
                         enq.status === st
                           ? "bg-indigo text-lilac"
                           : "border border-rule bg-paper text-indigo"
@@ -369,19 +369,19 @@ export function AdminConsole({
       ) : null}
 
       {tab === "outbox" ? (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {initialOutbox.length === 0 ? (
-            <p className="border border-rule bg-white p-8 text-sm text-indigo-muted">
+            <p className="border border-rule bg-lilac p-8 text-base text-indigo-muted">
               Local outbox is empty. Trigger an order, reset request or form submission to inspect email previews.
             </p>
           ) : (
             initialOutbox.map((mail) => (
-              <article key={mail.id} className="border border-rule bg-white p-4 text-xs">
-                <p className="font-mono text-[11px] uppercase text-indigo">
+              <article key={mail.id} className="border border-rule bg-lilac p-4 text-xs">
+                <p className="font-mono text-xs uppercase text-indigo">
                   {mail.kind} → {mail.to}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-indigo">{mail.subject}</p>
-                <pre className="mt-2 whitespace-pre-wrap border-t border-rule pt-2 font-mono text-[11px] text-indigo-muted">
+                <p className="mt-1 text-base font-semibold text-indigo">{mail.subject}</p>
+                <pre className="mt-2 whitespace-pre-wrap border-t border-rule pt-2 font-mono text-xs text-indigo-muted">
                   {mail.bodyText}
                 </pre>
               </article>
@@ -414,9 +414,9 @@ function VariantRow({
   const [stock, setStock] = useState(String(variant.stockQty));
   return (
     <tr>
-      <td className="py-2 pr-3 font-mono">{variant.sku}</td>
-      <td className="py-2 pr-3">{variant.label}</td>
-      <td className="py-2 pr-3">
+      <td className="py-2 pr-4 font-mono">{variant.sku}</td>
+      <td className="py-2 pr-4">{variant.label}</td>
+      <td className="py-2 pr-4">
         <input
           aria-label={`Price in rupees for ${variant.sku}`}
           type="number"
@@ -426,7 +426,7 @@ function VariantRow({
           className="w-24 border border-rule bg-paper px-2 py-1 tabular-nums"
         />
       </td>
-      <td className="py-2 pr-3">
+      <td className="py-2 pr-4">
         <input
           aria-label={`Stock for ${variant.sku}`}
           type="number"
@@ -449,7 +449,7 @@ function VariantRow({
               active: variant.active,
             })
           }
-          className="bg-indigo px-3 py-1 font-semibold text-lilac hover:bg-indigo-soft"
+          className="bg-indigo px-4 py-1 font-semibold text-lilac hover:bg-indigo-soft"
         >
           Save
         </button>
@@ -469,10 +469,10 @@ function OrderRow({
   const [trackingRef, setTrackingRef] = useState(order.trackingRef);
 
   return (
-    <div className="border border-rule bg-white p-4 sm:p-5">
+    <div className="border border-rule bg-lilac p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-sm font-semibold text-indigo">
+          <p className="font-mono text-base font-semibold text-indigo">
             {order.orderNumber} · {formatInr(order.totalPaise)}
           </p>
           <p className="text-xs text-indigo-muted">
@@ -485,7 +485,7 @@ function OrderRow({
             aria-label={`Fulfilment status for ${order.orderNumber}`}
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="border border-rule bg-paper px-2.5 py-1.5 text-xs"
+            className="border border-rule bg-paper px-2 py-2 text-xs"
           >
             {["placed", "confirmed", "packed", "dispatched", "delivered", "cancelled"].map(
               (st) => (
@@ -500,12 +500,12 @@ function OrderRow({
             value={trackingRef}
             onChange={(e) => setTrackingRef(e.target.value)}
             placeholder="Tracking ref"
-            className="w-36 border border-rule bg-paper px-2.5 py-1.5 font-mono text-xs"
+            className="w-36 border border-rule bg-paper px-2 py-2 font-mono text-xs"
           />
           <button
             type="button"
             onClick={() => void onUpdate(order.id, status, trackingRef)}
-            className="bg-indigo px-3 py-1.5 text-xs font-semibold text-lilac"
+            className="bg-indigo px-4 py-2 text-xs font-semibold text-lilac"
           >
             Update
           </button>

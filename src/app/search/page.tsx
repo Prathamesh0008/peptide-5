@@ -30,13 +30,13 @@ export default async function SearchPage({
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Search" }]} />
-      <h1 className="font-serif text-3xl font-semibold text-indigo">
+      <h1 className="font-serif text-2xl font-semibold text-indigo">
         Search packs & lot codes
       </h1>
-      <p className="mt-2 mb-8 text-sm text-indigo-muted">
+      <p className="mt-2 mb-8 text-base text-indigo-muted">
         Find fictional items by code (e.g. KV-101), name, category or batch identifier.
       </p>
-      <Suspense fallback={<p className="text-sm text-indigo-muted">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-indigo-muted">Loading…</p>}>
         <CatalogueBrowser
           products={products}
           categories={categories}

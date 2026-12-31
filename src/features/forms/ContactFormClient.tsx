@@ -46,7 +46,7 @@ export function ContactFormClient() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 border border-rule bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="space-y-4 border border-rule bg-lilac p-6 sm:p-8">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="ct-name" className="block text-xs font-semibold text-indigo">
@@ -57,7 +57,7 @@ export function ContactFormClient() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-1.5 w-full border border-rule bg-paper px-3 py-2.5 text-sm"
+            className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base"
           />
         </div>
         <div>
@@ -70,7 +70,7 @@ export function ContactFormClient() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full border border-rule bg-paper px-3 py-2.5 text-sm"
+            className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base"
           />
         </div>
       </div>
@@ -83,7 +83,7 @@ export function ContactFormClient() {
             id="ct-phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-1.5 w-full border border-rule bg-paper px-3 py-2.5 text-sm"
+            className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base"
           />
         </div>
         <div>
@@ -95,7 +95,7 @@ export function ContactFormClient() {
             required
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="mt-1.5 w-full border border-rule bg-paper px-3 py-2.5 text-sm"
+            className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base"
           />
         </div>
       </div>
@@ -109,19 +109,19 @@ export function ContactFormClient() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1.5 w-full border border-rule bg-paper px-3 py-2.5 text-sm"
+          className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base"
         />
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={state.kind === "busy"}
-          className="bg-indigo px-6 py-2.5 text-sm font-semibold text-lilac hover:bg-indigo-soft disabled:opacity-60"
+          className="bg-indigo px-6 py-2 text-base font-semibold text-lilac hover:bg-indigo-soft disabled:opacity-60"
         >
           {state.kind === "busy" ? "Sending…" : "Send demo enquiry"}
         </button>
         {state.msg ? (
-          <p role="status" className={`text-sm ${state.kind === "err" ? "text-red-700" : "text-indigo"}`}>
+          <p role="status" className={`text-base ${state.kind === "err" ? "text-red-300" : "text-indigo"}`}>
             {state.msg}
           </p>
         ) : null}

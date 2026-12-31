@@ -53,23 +53,23 @@ export function ResetPasswordClient() {
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-6 border border-rule bg-white p-6 sm:p-8">
+    <div className="mx-auto max-w-md space-y-6 border border-rule bg-lilac p-6 sm:p-8">
       <h1 className="font-serif text-2xl font-semibold text-indigo">
         Password reset (local outbox)
       </h1>
       {msg ? (
-        <p role="status" className="border border-indigo/30 bg-lilac/40 p-3 text-sm text-indigo">
+        <p role="status" className="border border-indigo/30 bg-lilac/40 p-4 text-base text-indigo">
           {msg}
         </p>
       ) : null}
       {err ? (
-        <p role="alert" className="border border-red-700/30 bg-red-50 p-3 text-sm text-red-900">
+        <p role="alert" className="border border-red-700/30 bg-red-950/60 p-4 text-base text-red-200">
           {err}
         </p>
       ) : null}
 
       {!initialToken ? (
-        <form onSubmit={requestReset} className="space-y-3">
+        <form onSubmit={requestReset} className="space-y-4">
           <p className="text-xs text-indigo-muted">
             Generates a one-hour reset link saved locally inside <code className="font-mono">storage/outbox/</code>.
           </p>
@@ -82,19 +82,19 @@ export function ResetPasswordClient() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-rule bg-paper px-3 py-2.5 text-sm"
+            className="w-full border border-rule bg-paper px-4 py-2 text-base"
           />
           <button
             type="submit"
             disabled={busy}
-            className="w-full bg-indigo px-4 py-2.5 text-sm font-semibold text-lilac"
+            className="w-full bg-indigo px-4 py-2 text-base font-semibold text-lilac"
           >
             {busy ? "Generating…" : "Send reset preview to outbox"}
           </button>
         </form>
       ) : null}
 
-      <form onSubmit={confirmReset} className="space-y-3 border-t border-rule pt-4">
+      <form onSubmit={confirmReset} className="space-y-4 border-t border-rule pt-4">
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo">
           Complete reset with token
         </h2>
@@ -107,7 +107,7 @@ export function ResetPasswordClient() {
             required
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            className="mt-1 w-full border border-rule bg-paper px-3 py-2 font-mono text-xs"
+            className="mt-1 w-full border border-rule bg-paper px-4 py-2 font-mono text-xs"
           />
         </div>
         <div>
@@ -121,13 +121,13 @@ export function ResetPasswordClient() {
             minLength={8}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm"
+            className="mt-1 w-full border border-rule bg-paper px-4 py-2 text-base"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="w-full border border-indigo bg-paper px-4 py-2.5 text-sm font-semibold text-indigo hover:bg-indigo hover:text-paper"
+          className="w-full border border-indigo bg-paper px-4 py-2 text-base font-semibold text-indigo hover:bg-indigo hover:text-paper"
         >
           Update password
         </button>

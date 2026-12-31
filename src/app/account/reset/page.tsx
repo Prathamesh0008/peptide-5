@@ -17,7 +17,7 @@ export default function ResetPasswordPage() {
           { label: "Reset password" },
         ]}
       />
-      <Suspense fallback={<p className="text-sm text-indigo-muted">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-indigo-muted">Loading…</p>}>
         <ResetPasswordClient />
       </Suspense>
     </section>

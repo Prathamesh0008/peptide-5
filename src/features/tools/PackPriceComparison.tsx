@@ -63,10 +63,10 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
   if (!product || !variant) return null;
 
   return (
-    <div className="border border-indigo bg-white">
-      <div className="grid grid-cols-1 gap-4 border-b border-rule bg-lilac/55 p-5 sm:grid-cols-2">
+    <div className="border border-indigo bg-lilac">
+      <div className="grid grid-cols-1 gap-4 border-b border-rule bg-lilac/55 p-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="ppc-prod" className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          <label htmlFor="ppc-prod" className="block font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Catalogue Standard
           </label>
           <select
@@ -77,7 +77,7 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
               setSelectedProdId(e.target.value);
               setSelectedVarId(nextP?.variants[0]?.id ?? "");
             }}
-            className="mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-indigo"
+            className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base text-indigo"
           >
             {products.map((p) => (
               <option key={p.id} value={p.id}>
@@ -87,14 +87,14 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
           </select>
         </div>
         <div>
-          <label htmlFor="ppc-var" className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          <label htmlFor="ppc-var" className="block font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Pack Size
           </label>
           <select
             id="ppc-var"
             value={variant.id}
             onChange={(e) => setSelectedVarId(e.target.value)}
-            className="mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-indigo"
+            className="mt-2 w-full border border-rule bg-paper px-4 py-2 text-base text-indigo"
           >
             {product.variants.map((v) => (
               <option key={v.id} value={v.id}>
@@ -107,12 +107,12 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
 
       <div ref={barsRef} className="divide-y divide-rule">
         {rows.map((r) => (
-          <div key={r.qty} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-12 sm:items-center sm:px-6">
+          <div key={r.qty} className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-12 sm:items-center sm:px-6">
             <div className="sm:col-span-3">
               <p className="font-mono text-xs font-bold uppercase text-indigo">
                 {r.qty} pack{r.qty > 1 ? "s" : ""}
               </p>
-              <p className="text-[11px] text-ink-muted">
+              <p className="text-xs text-ink-muted">
                 {r.tier.discountPercent === 0 ? "Standard rate" : `${r.tier.discountPercent}% volume tier`}
               </p>
             </div>
@@ -124,7 +124,7 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
                   style={{ width: `${r.barPct}%` }}
                 />
               </div>
-              <p className="mt-1 font-mono text-[10px] text-ink-muted tabular-nums">
+              <p className="mt-1 font-mono text-xs text-ink-muted tabular-nums">
                 Effective per pack: {formatInr(r.unitEffective)}
                 {r.savings > 0 ? ` · Saves ${formatInr(r.savings)}` : ""}
               </p>
@@ -133,7 +133,7 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
               <p className="font-serif text-2xl font-semibold text-indigo tabular-nums">
                 {formatInr(r.lineTotal)}
               </p>
-              <p className="font-mono text-[10px] text-ink-muted tabular-nums">
+              <p className="font-mono text-xs text-ink-muted tabular-nums">
                 Incl. GST (18% sample): {formatInr(r.taxIncluded)}
               </p>
             </div>
@@ -141,11 +141,11 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper px-5 py-3.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule bg-paper px-6 py-4 text-xs">
         <span className="text-ink-muted">
           Exact same <code className="font-mono">calculateOrderTotals()</code> formula runs at cart and checkout. Pack-cost comparison only — no dosing or preparation advice.
         </span>
-        <Link href={`/products/${product.slug}`} className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo underline underline-offset-4">
+        <Link href={`/products/${product.slug}`} className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo underline underline-offset-4">
           Open {product.shortCode} →
         </Link>
       </div>

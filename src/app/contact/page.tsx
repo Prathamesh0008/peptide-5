@@ -16,27 +16,27 @@ export default function ContactPage() {
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-indigo">
             Local Demo Desk
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold text-indigo sm:text-4xl">
+          <h1 className="mt-2 font-serif text-2xl font-semibold text-indigo sm:text-5xl">
             Contact & callback
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-indigo-muted">
+          <p className="mt-4 text-base leading-relaxed text-indigo-muted">
             Submissions persist inside SQLite and generate confirmation previews in <code className="font-mono">storage/outbox/</code>. No external email or WhatsApp message is dispatched in demo mode.
           </p>
-          <dl className="mt-6 space-y-3 border-t border-rule pt-6 text-sm">
+          <dl className="mt-6 space-y-4 border-t border-rule pt-6 text-base">
             <div>
-              <dt className="font-mono text-[11px] uppercase text-indigo-muted">Inbox</dt>
+              <dt className="font-mono text-xs uppercase text-indigo-muted">Inbox</dt>
               <dd className="font-medium text-indigo">{siteConfig.contact.emailValue}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase text-indigo-muted">Location</dt>
+              <dt className="font-mono text-xs uppercase text-indigo-muted">Location</dt>
               <dd className="font-medium text-indigo">{siteConfig.contact.city}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase text-indigo-muted">Phone / WhatsApp</dt>
+              <dt className="font-mono text-xs uppercase text-indigo-muted">Phone / WhatsApp</dt>
               <dd className="text-indigo-muted">{siteConfig.contact.phoneLabel}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase text-indigo-muted">Hours</dt>
+              <dt className="font-mono text-xs uppercase text-indigo-muted">Hours</dt>
               <dd className="text-indigo">{siteConfig.contact.hours}</dd>
             </div>
           </dl>

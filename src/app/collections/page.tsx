@@ -14,10 +14,10 @@ export default function CollectionsPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Collections" }]} />
-      <h1 className="font-serif text-3xl font-semibold tracking-tight text-indigo sm:text-4xl">
+      <h1 className="font-serif text-2xl font-semibold tracking-tight text-indigo sm:text-5xl">
         Catalogue collections
       </h1>
-      <p className="mt-2 max-w-xl text-sm text-indigo-muted">
+      <p className="mt-2 max-w-xl text-base text-indigo-muted">
         Explore the four fictional demo groups seeded inside this storefront&apos;s SQLite database.
       </p>
 
@@ -26,7 +26,7 @@ export default function CollectionsPage() {
           <Link
             key={c.id}
             href={`/collections/${c.slug}`}
-            className="group flex flex-col justify-between border border-rule bg-white p-6 transition-colors hover:border-indigo sm:p-8"
+            className="group flex flex-col justify-between border border-rule bg-lilac p-6 transition-colors hover:border-indigo sm:p-8"
           >
             <div>
               <div className="flex items-center justify-between font-mono text-xs">
@@ -36,7 +36,7 @@ export default function CollectionsPage() {
               <h2 className="mt-4 font-serif text-2xl font-semibold text-indigo group-hover:text-indigo">
                 {c.name}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-indigo-muted">
+              <p className="mt-2 text-base leading-relaxed text-indigo-muted">
                 {c.description}
               </p>
             </div>

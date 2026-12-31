@@ -34,19 +34,19 @@ export default async function JournalArticlePage({
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-indigo">
         {article.category} · {article.publishedAt} · {article.readMinutes} min read
       </p>
-      <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight text-indigo sm:text-4xl">
+      <h1 className="mt-4 font-serif text-2xl font-semibold leading-tight text-indigo sm:text-5xl">
         {article.title}
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-indigo-muted">
+      <p className="mt-4 text-base leading-relaxed text-indigo-muted">
         {article.excerpt}
       </p>
-      <div className="mt-8 space-y-5 border-t border-rule pt-8 text-base leading-relaxed text-indigo">
+      <div className="mt-8 space-y-6 border-t border-rule pt-8 text-base leading-relaxed text-indigo">
         {article.body.map((para, i) => (
           <p key={i}>{para}</p>
         ))}
       </div>
       <div className="mt-10 border-t border-rule pt-6">
-        <Link href="/journal" className="text-sm font-semibold text-indigo underline underline-offset-4">
+        <Link href="/journal" className="text-base font-semibold text-indigo underline underline-offset-4">
           Back to all journal notes
         </Link>
       </div>

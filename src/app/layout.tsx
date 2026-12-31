@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-IN" className={`${cormorant.variable} ${workSans.variable} ${jetbrains.variable}`}>
       <body className="min-h-screen flex flex-col bg-paper text-indigo antialiased">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-indigo focus:text-paper focus:px-4 focus:py-2 focus:text-sm">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-indigo focus:text-paper focus:px-4 focus:py-2 focus:text-base">
           Skip to ledger
         </a>
         <StoreProviders initialUser={user}>

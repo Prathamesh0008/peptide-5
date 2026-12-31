@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
-import { deliverySteps, faqGroups } from "@/content/site-content";
+import { faqGroups } from "@/content/site-content";
+import { ProductCard } from "@/features/catalogue/ProductCard";
 import { BatchLookupSection } from "@/features/documents/BatchLookupSection";
 import { PackPriceComparison } from "@/features/tools/PackPriceComparison";
 import { formatInr } from "@/lib/money";
@@ -9,168 +11,193 @@ import { getAllBatchDocuments, getCategories, getProducts } from "@/server/queri
 
 export const dynamic = "force-dynamic";
 
+const CAT_ACCENTS = [
+  "border-t-blue-500 bg-blue-500/10 text-blue-300",
+  "border-t-emerald-500 bg-emerald-500/10 text-emerald-300",
+  "border-t-amber-500 bg-amber-500/10 text-amber-300",
+  "border-t-violet-500 bg-violet-500/10 text-violet-300",
+];
+
+const METRICS = [
+  { value: "10", label: "Sample batch records (PDF)" },
+  { value: "14", label: "Fictional reference SKUs" },
+  { value: "-20%", label: "Max kit-of-10 tier (demo)" },
+  { value: "INR", label: "Server-verified paise totals" },
+];
+
 export default function HomePage() {
   const products = getProducts();
   const categories = getCategories();
   const documents = getAllBatchDocuments();
-  const inStock = products.filter((p) => p.inStock).slice(0, 6);
+  const popular = products.slice(0, 8);
+  const heroKit = products.find((p) => p.slug === "nl-301-tri-pack-kit") ?? products[0]!;
 
   return (
     <div>
-      {/* First screen: original specimen illustration + editorial intro + prominent batch lookup */}
-      <section className="border-b border-rule bg-paper py-10 sm:py-12">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">
-                Analytical Standards · India · INR Ledger
-              </p>
-              <h1 className="mt-2 font-serif text-4xl font-medium leading-[1.05] text-indigo sm:text-5xl">
-                Verify a batch record, then compare pack pricing.
-              </h1>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Search fictional lot IDs to expand watermarked sample PDF previews, inspect live demo stock in tabular INR numerals and check volume-tier breaks before checkout.
-              </p>
+      {/* Midnight-navy royal-indigo hero with oversized watermark behind centered 3D vial render matching indigopeptides.in */}
+      <section className="relative overflow-hidden border-b border-rule bg-paper py-16 lg:py-24">
+        <div className="ambient-indigo pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75" aria-hidden="true" />
+        {/* Oversized subtle watermark wordmark behind vial */}
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-8 select-none text-center font-sans text-5xl font-bold uppercase tracking-[0.28em] text-white/[0.1]"
+        >
+          NILA ASSAY
+        </p>
+
+        <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-8 px-4 text-center sm:px-6">
+          <div className="glass-surface relative aspect-square w-64 overflow-hidden rounded-3xl p-2 sm:w-80">
+            <div className="relative h-full w-full overflow-hidden rounded-2xl">
+              <Image
+                src="/images/nila-specimen.webp"
+                alt="Luxury centered analytical vial render with royal indigo ambient glow"
+                fill
+                priority
+                sizes="320px"
+                className="object-cover"
+              />
             </div>
-            <BatchLookupSection documents={documents} compact />
           </div>
 
-          <div className="lg:col-span-5">
-            <figure className="border border-indigo bg-white p-3">
-              <div className="relative aspect-square max-h-[380px] w-full overflow-hidden bg-lilac/40">
-                <Image
-                  src="/images/nila-specimen.webp"
-                  alt="Nila Assay analytical packaging specimen illustration"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 440px"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                <span>Specimen NLA-26 · Demo Art</span>
-                <Link href="/certificates" className="text-indigo underline underline-offset-4">All certificates</Link>
-              </figcaption>
-            </figure>
+          <div className="space-y-4">
+            <span className="glass-pill inline-flex rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest text-indigo-soft">
+              Verified Demo Ledger · India · INR
+            </span>
+            <h1 className="font-sans text-5xl font-bold tracking-tight text-indigo">
+              Analytical standards backed by traceable sample records.
+            </h1>
+            <p className="mx-auto max-w-2xl text-base text-ink-muted">
+              Search fictional batch IDs to expand watermarked sample PDFs, compare 1 / 3 / 5 / 10 pack pricing in tabular INR numerals, and test full checkout flows locally.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link href="/shop" className="inline-flex items-center gap-2 rounded-full bg-indigo px-8 py-4 text-base font-semibold text-paper hover:bg-indigo-soft">
+              <span>Shop all standards</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/certificates" className="glass-pill inline-flex items-center rounded-full px-8 py-4 text-base font-semibold text-indigo hover:border-indigo-soft">
+              Verify a batch
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Research-area directory with 2-letter periodic-style badges */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
-          <h2 className="font-serif text-3xl text-indigo">Research-area directory</h2>
-          <Link href="/collections" className="font-mono text-xs uppercase tracking-wider text-indigo underline underline-offset-4">
-            Browse directory
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/collections/${cat.slug}`}
-              className="group border border-rule bg-white p-5 transition-colors hover:border-indigo"
-            >
-              <div className="flex items-start justify-between">
-                <span className="flex h-12 w-12 items-center justify-center bg-indigo font-serif text-2xl text-paper">
-                  {cat.code}
-                </span>
-                <span className="font-mono text-[11px] text-ink-muted tabular-nums">
-                  {cat.productCount} SKUs
-                </span>
-              </div>
-              <h3 className="mt-4 font-serif text-2xl text-indigo group-hover:underline underline-offset-4">
-                {cat.name}
-              </h3>
-              <p className="mt-1.5 text-xs text-ink-muted leading-relaxed">{cat.description}</p>
-            </Link>
+      {/* 2x2 border-divided glass metrics grid matching indigopeptides.in */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="glass-surface grid grid-cols-1 divide-y divide-rule overflow-hidden rounded-3xl sm:grid-cols-2 sm:divide-x sm:divide-y">
+          {METRICS.map((m) => (
+            <div key={m.label} className="space-y-2 p-8">
+              <p className="font-sans text-5xl font-bold text-indigo tabular-nums">{m.value}</p>
+              <p className="text-base text-ink-muted">{m.label}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Available stock ledger */}
-      <section className="border-y border-rule bg-lilac/35 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl text-indigo">Available stock ledger</h2>
-            <Link href="/shop?inStock=true" className="font-mono text-xs uppercase tracking-wider text-indigo underline underline-offset-4">
-              Full catalogue →
-            </Link>
-          </div>
-          <div className="mt-6 overflow-x-auto border border-indigo bg-white">
-            <table className="min-w-full divide-y divide-rule text-left text-xs sm:text-sm">
-              <thead className="bg-paper font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                <tr>
-                  <th className="px-3 py-3 sm:px-4">Code</th>
-                  <th className="px-3 py-3 sm:px-4">Standard</th>
-                  <th className="hidden px-4 py-3 sm:table-cell">Active Lot</th>
-                  <th className="px-3 py-3 text-right sm:px-4">Stock</th>
-                  <th className="px-3 py-3 text-right sm:px-4">Price</th>
-                  <th className="px-3 py-3 text-right sm:px-4">Open</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-rule">
-                {inStock.map((p) => (
-                  <tr key={p.id} className="hover:bg-lilac/25">
-                    <td className="whitespace-nowrap px-3 py-3 font-mono text-[11px] font-bold text-indigo sm:px-4 sm:text-xs">{p.shortCode}</td>
-                    <td className="px-3 py-3 font-serif text-base text-indigo sm:px-4 sm:text-lg">{p.name}</td>
-                    <td className="hidden px-4 py-3 font-mono text-xs text-ink-muted sm:table-cell">{p.batchCode || "—"}</td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-xs tabular-nums sm:px-4">{p.totalStock}</td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-xs font-semibold tabular-nums text-indigo sm:px-4">{formatInr(p.minPricePaise)}</td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right sm:px-4">
-                      <Link href={`/products/${p.slug}`} className="font-mono text-[11px] uppercase underline text-indigo">View</Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      {/* 2-column "Shop by research area" category tiles with periodic-table symbol badges & per-category accents */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-sans text-2xl font-bold text-indigo">Shop by research area</h2>
+          <Link href="/collections" className="text-base font-semibold text-indigo-soft underline underline-offset-4">
+            Browse directory
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {categories.map((cat, idx) => {
+            const accent = CAT_ACCENTS[idx % CAT_ACCENTS.length]!;
+            const badgeColors = accent.split(" ").slice(1).join(" ");
+            const topBorder = accent.split(" ")[0]!;
+            return (
+              <Link
+                key={cat.id}
+                href={`/collections/${cat.slug}`}
+                className={`glass-card flex items-start gap-6 rounded-2xl border-t-4 ${topBorder} p-8 transition-all hover:border-indigo-soft`}
+              >
+                <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-xl font-sans text-2xl font-bold ${badgeColors}`}>
+                  {cat.code}
+                </span>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <h3 className="font-sans text-2xl font-bold text-indigo">{cat.name}</h3>
+                    <span className="font-mono text-xs text-ink-muted tabular-nums">{cat.productCount} SKUs</span>
+                  </div>
+                  <p className="text-base text-ink-muted">{cat.description}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* Pack-price comparison (volume tiers) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">Tabular INR Calculator</p>
-            <h2 className="mt-1 font-serif text-3xl text-indigo">Pack-price & volume-tier comparison</h2>
-          </div>
-          <Link href="/tools/pack-calculator" className="font-mono text-xs uppercase underline text-indigo">Open full tool →</Link>
-        </div>
-        <PackPriceComparison products={products} />
-      </section>
-
-      {/* Delivery steps + Wholesale + FAQ */}
-      <section className="border-t border-rule bg-paper py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 border-b border-rule pb-12">
-            {deliverySteps.map((st) => (
-              <div key={st.step} className="border-l-2 border-indigo pl-4">
-                <p className="font-mono text-xs text-ink-muted">STEP {st.step}</p>
-                <h3 className="mt-1 font-serif text-2xl text-indigo">{st.title}</h3>
-                <p className="mt-1.5 text-sm text-ink-muted">{st.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h2 className="mb-4 font-serif text-3xl text-indigo">Help & FAQs</h2>
-              <Accordion items={faqGroups.flatMap((g) => g.items)} idPrefix="nl-home-faq" />
-            </div>
-            <div className="flex flex-col justify-between border border-indigo bg-indigo p-8 text-paper lg:col-span-5">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-lilac">20+ Packs</p>
-                <h2 className="mt-2 font-serif text-3xl">Wholesale enquiry desk</h2>
-                <p className="mt-3 text-sm leading-relaxed text-paper/80">
-                  Planning bulk reference-standard evaluation quantities? Log a demo enquiry persisted directly in SQLite and visible inside /admin.
-                </p>
-              </div>
-              <Link href="/wholesale" className="mt-6 inline-block w-fit bg-lilac px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-indigo hover:bg-white">
-                Open wholesale form →
+      {/* Full-width horizontal "In stock now" featured banner card */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="glass-surface relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl lg:grid-cols-12">
+          <div className="space-y-4 p-8 lg:col-span-6 lg:p-12">
+            <span className="glass-pill inline-flex rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest text-indigo-soft">
+              In stock now · Featured Kit
+            </span>
+            <h2 className="font-sans text-5xl font-bold text-indigo">{heroKit.name}</h2>
+            <p className="text-base text-ink-muted">{heroKit.shortDescription}</p>
+            <p className="font-sans text-2xl font-bold tabular-nums text-indigo">
+              From {formatInr(heroKit.minPricePaise)}
+            </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link href={`/products/${heroKit.slug}`} className="rounded-full bg-indigo px-8 py-4 text-base font-semibold text-paper hover:bg-indigo-soft">
+                Configure kit
+              </Link>
+              <Link href="/tools/pack-calculator" className="glass-pill rounded-full px-6 py-4 text-base font-semibold text-indigo">
+                Compare tiers
               </Link>
             </div>
           </div>
+          <div className="relative aspect-[16/9] w-full lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[384px]">
+            <Image
+              src="/images/nila-kit-banner.webp"
+              alt="Matte indigo laboratory kit box beside two sealed glass vials"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Live Batch Lookup & Pack-Price Comparison */}
+      <section className="mx-auto max-w-7xl space-y-12 px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="space-y-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-indigo-soft">Certificates & Lookup</p>
+          <h2 className="font-sans text-2xl font-bold text-indigo">Inspect a batch record inline</h2>
+          <BatchLookupSection documents={documents} compact />
+        </div>
+
+        <div className="space-y-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-indigo-soft">Pack-Price Comparison</p>
+          <h2 className="font-sans text-2xl font-bold text-indigo">Unit rates across 1 / 3 / 5 / 10 pack tiers</h2>
+          <PackPriceComparison products={products} />
+        </div>
+      </section>
+
+      {/* 4-column Popular Standards glass grid */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-sans text-2xl font-bold text-indigo">Popular standards</h2>
+          <Link href="/shop" className="text-base font-semibold text-indigo-soft underline underline-offset-4">
+            View all 14 →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {popular.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* Expandable FAQs */}
+      <section className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+        <h2 className="mb-8 text-center font-sans text-2xl font-bold text-indigo">Frequently asked questions</h2>
+        <div className="glass-surface rounded-3xl p-8">
+          <Accordion items={faqGroups.flatMap((g) => g.items)} idPrefix="nl-home-faq" />
         </div>
       </section>
     </div>

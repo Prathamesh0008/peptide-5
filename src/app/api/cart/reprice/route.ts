@@ -101,7 +101,7 @@ export async function POST(request: Request) {
       return {
         ...tl,
         productSlug: meta?.productSlug ?? "",
-        imageUrl: meta?.imageUrl ?? "/images/hero-pack.webp",
+        imageUrl: meta?.imageUrl ?? "/images/nila-specimen.webp",
         stockQty: meta?.stockQty ?? 0,
       };
     });

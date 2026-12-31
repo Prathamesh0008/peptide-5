@@ -74,21 +74,21 @@ export function CartPageClient() {
   }, [items, hydrated]);
 
   if (!hydrated) {
-    return <p className="py-10 text-sm text-indigo-muted">Loading cart…</p>;
+    return <p className="py-10 text-base text-indigo-muted">Loading cart…</p>;
   }
 
   if (items.length === 0) {
     return (
-      <div className="border border-rule bg-white p-12 text-center">
+      <div className="border border-rule bg-lilac p-12 text-center">
         <h2 className="font-serif text-2xl font-semibold text-indigo">
           Your cart is empty
         </h2>
-        <p className="mt-2 text-sm text-indigo-muted">
+        <p className="mt-2 text-base text-indigo-muted">
           Add fictional reference packs from the catalogue to check INR volume discounts and run the demo checkout.
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-block bg-indigo px-6 py-3 text-sm font-semibold text-lilac hover:bg-indigo-soft"
+          className="mt-6 inline-block bg-indigo px-6 py-4 text-base font-semibold text-lilac hover:bg-indigo-soft"
         >
           Browse catalogue
         </Link>
@@ -103,7 +103,7 @@ export function CartPageClient() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-8">
         {data?.warnings && data.warnings.length > 0 ? (
-          <div className="border border-amber-700/35 bg-amber-50 p-4 text-sm text-amber-900">
+          <div className="border border-amber-700/35 bg-amber-950/60 p-4 text-base text-amber-200">
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <ul className="space-y-1">
@@ -115,12 +115,12 @@ export function CartPageClient() {
           </div>
         ) : null}
 
-        <div className="divide-y divide-rule border border-rule bg-white">
+        <div className="divide-y divide-rule border border-rule bg-lilac">
           {(lines.length > 0 ? lines : items).map((line) => {
             const priced = "lineTotalPaise" in line ? line : null;
             const stock = priced ? priced.stockQty : 99;
             return (
-              <div key={line.variantId} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
+              <div key={line.variantId} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-6">
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden border border-rule bg-indigo">
                   <Image
                     src={line.imageUrl}
@@ -133,7 +133,7 @@ export function CartPageClient() {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/products/${line.productSlug}`}
-                    className="font-serif text-lg font-semibold text-indigo hover:text-indigo"
+                    className="font-serif text-base font-semibold text-indigo hover:text-indigo"
                   >
                     {line.productName}
                   </Link>
@@ -149,7 +149,7 @@ export function CartPageClient() {
                     ) : null}
                   </p>
                   {stock <= 5 && stock > 0 ? (
-                    <p className="mt-1 text-[11px] font-medium text-amber-700">
+                    <p className="mt-1 text-xs font-medium text-amber-700">
                       Only {stock} left in stock
                     </p>
                   ) : null}
@@ -164,7 +164,7 @@ export function CartPageClient() {
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
-                    <span className="min-w-[2.25rem] text-center text-sm font-semibold tabular-nums">
+                    <span className="min-w-[2.25rem] text-center text-base font-semibold tabular-nums">
                       {line.qty}
                     </span>
                     <button
@@ -176,8 +176,8 @@ export function CartPageClient() {
                       <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-serif text-lg font-semibold tabular-nums text-indigo">
+                  <div className="flex items-center gap-4">
+                    <span className="font-serif text-base font-semibold tabular-nums text-indigo">
                       {formatInr(
                         priced ? priced.lineTotalPaise : line.unitPricePaise * line.qty
                       )}
@@ -186,7 +186,7 @@ export function CartPageClient() {
                       type="button"
                       onClick={() => removeItem(line.variantId)}
                       aria-label={`Remove ${line.productName}`}
-                      className="p-1.5 text-indigo-muted hover:text-red-700"
+                      className="p-2 text-indigo-muted hover:text-red-300"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -199,12 +199,12 @@ export function CartPageClient() {
       </div>
 
       <aside className="lg:col-span-4">
-        <div className="sticky top-24 border border-rule bg-white p-6">
+        <div className="sticky top-24 border border-rule bg-lilac p-6">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-indigo">
             Order Summary {loading ? "(updating…)" : ""}
           </h2>
           {totals ? (
-            <dl className="mt-4 space-y-2.5 text-sm">
+            <dl className="mt-4 space-y-2.5 text-base">
               <div className="flex justify-between">
                 <dt className="text-indigo-muted">Units</dt>
                 <dd className="font-medium tabular-nums">{totals.unitCount}</dd>
@@ -231,9 +231,9 @@ export function CartPageClient() {
                 <dt>Included sample GST (18%)</dt>
                 <dd className="tabular-nums">{formatInr(totals.taxIncludedPaise)}</dd>
               </div>
-              <div className="flex justify-between border-t border-rule pt-3 text-base font-semibold text-indigo">
+              <div className="flex justify-between border-t border-rule pt-4 text-base font-semibold text-indigo">
                 <dt>Estimated Total</dt>
-                <dd className="font-serif text-xl tabular-nums">
+                <dd className="font-serif text-2xl tabular-nums">
                   {formatInr(totals.totalPaise)}
                 </dd>
               </div>
@@ -247,11 +247,11 @@ export function CartPageClient() {
 
           <Link
             href="/checkout"
-            className="mt-6 block w-full bg-indigo px-5 py-3 text-center text-sm font-semibold text-lilac transition-colors hover:bg-indigo-soft"
+            className="mt-6 block w-full bg-indigo px-6 py-4 text-center text-base font-semibold text-lilac transition-colors hover:bg-indigo-soft"
           >
             Proceed to demo checkout
           </Link>
-          <p className="mt-3 text-[11px] leading-relaxed text-indigo-muted">
+          <p className="mt-4 text-xs leading-relaxed text-indigo-muted">
             No real payment card details are collected. Checkout runs locally with atomic stock checks.
           </p>
         </div>
