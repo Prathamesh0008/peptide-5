@@ -1,6 +1,6 @@
 export const deliverySteps = [
   { step: "01", title: "Verify batch & tier", body: "Check the lot code, inspect the watermarked PDF and compare 1 / 3 / 5 / 10 pack pricing in INR." },
-  { step: "02", title: "Record demo order", body: "Checkout verifies exact paise totals and quantity discounts inside an atomic SQLite transaction." },
+  { step: "02", title: "Confirm order", body: "Checkout verifies exact INR totals and volume discounts automatically in a single atomic step." },
   { step: "03", title: "Track status timeline", body: "Updates saved inside /admin advance the customer timeline from Placed to Delivered." },
 ];
 

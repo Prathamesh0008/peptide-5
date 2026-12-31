@@ -143,7 +143,7 @@ export function PackPriceComparison({ products }: { products: ProductRecord[] })
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule bg-paper px-6 py-4 text-xs">
         <span className="text-ink-muted">
-          Exact same <code className="font-mono">calculateOrderTotals()</code> formula runs at cart and checkout. Pack-cost comparison only — no dosing or preparation advice.
+          Consistent volume-tier pricing applies automatically at cart and checkout. Pack-cost comparison only — no dosing or preparation advice.
         </span>
         <Link href={`/products/${product.slug}`} className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo underline underline-offset-4">
           Open {product.shortCode} →

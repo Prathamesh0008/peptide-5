@@ -19,10 +19,10 @@ const CAT_ACCENTS = [
 ];
 
 const METRICS = [
-  { value: "10", label: "Sample batch records (PDF)" },
-  { value: "14", label: "Fictional reference SKUs" },
-  { value: "-20%", label: "Max kit-of-10 tier (demo)" },
-  { value: "INR", label: "Server-verified paise totals" },
+  { value: "10", label: "Batch records available" },
+  { value: "14", label: "Reference standards" },
+  { value: "−20%", label: "Max 10-pack volume tier" },
+  { value: "INR", label: "Transparent GST pricing" },
 ];
 
 export default function HomePage() {
@@ -46,11 +46,12 @@ export default function HomePage() {
         </p>
 
         <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-8 px-4 text-center sm:px-6">
-          <div className="glass-surface relative aspect-square w-64 overflow-hidden rounded-3xl p-2 sm:w-80">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl">
+          <div className="glass-surface relative aspect-square w-64 overflow-hidden rounded-2xl p-2 sm:w-80">
+            <div className="relative h-full w-full overflow-hidden rounded-xl">
               <Image
-                src="/images/nila-specimen.webp"
-                alt="Luxury centered analytical vial render with royal indigo ambient glow"
+                src="/images/nila-specimen.webp?v=3"
+                unoptimized
+                alt="Centered analytical glass vial with royal indigo ambient studio lighting"
                 fill
                 priority
                 sizes="320px"
@@ -61,13 +62,13 @@ export default function HomePage() {
 
           <div className="space-y-4">
             <span className="glass-pill inline-flex rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest text-indigo-soft">
-              Verified Demo Ledger · India · INR
+              Analytical Reference Ledger · India · INR
             </span>
             <h1 className="font-sans text-5xl font-bold tracking-tight text-indigo">
               Analytical standards backed by traceable sample records.
             </h1>
             <p className="mx-auto max-w-2xl text-base text-ink-muted">
-              Search fictional batch IDs to expand watermarked sample PDFs, compare 1 / 3 / 5 / 10 pack pricing in tabular INR numerals, and test full checkout flows locally.
+              Search batch IDs to inspect downloadable sample certificates, compare 1 / 3 / 5 / 10 pack pricing in clear INR totals, and configure orders with confidence.
             </p>
           </div>
 
@@ -153,7 +154,8 @@ export default function HomePage() {
           </div>
           <div className="relative aspect-[16/9] w-full lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[384px]">
             <Image
-              src="/images/nila-kit-banner.webp"
+              src="/images/nila-kit-banner.webp?v=3"
+              unoptimized
               alt="Matte indigo laboratory kit box beside two sealed glass vials"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

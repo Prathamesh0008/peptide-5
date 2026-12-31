@@ -9,14 +9,14 @@ export const siteConfig = {
   name: "Nila Assay",
   wordmark: "NILA ASSAY",
   legalLabel: "Nila Assay Analytical Standards (Fictional Demo Storefront)",
-  tagline: "Batch-verified demonstration ledger with transparent pack-price comparison.",
+  tagline: "Batch-indexed analytical reference catalogue with transparent pack-price comparison.",
   description:
     "Nila Assay is a standalone fictional analytical-standards storefront demo for India in INR, featuring batch lookup, watermarked sample PDFs and pack-price comparison.",
   port: 3004,
   baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3004"),
   locale: "en-IN",
   currency: "INR" as const,
-  demoBadge: "DEMO LEDGER · WATERMARKED SAMPLE CERTIFICATES",
+  demoBadge: "PREVIEW LEDGER · WATERMARKED SAMPLE CERTIFICATES",
   demoDisclaimer:
     "Demonstration analytical storefront only. All batch codes, purity values, PDFs, prices and orders are synthetic test fixtures. Not for human or veterinary use.",
   noticeGate: {

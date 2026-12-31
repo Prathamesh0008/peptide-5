@@ -10,7 +10,7 @@ export default function WholesalePage() {
       <Breadcrumbs items={[{ label: "Wholesale" }]} />
       <h1 className="font-serif text-5xl text-indigo">Wholesale enquiry (20+ packs)</h1>
       <p className="mt-2 mb-8 text-base text-ink-muted">
-        Saved inside <code className="font-mono">data/nila-assay.sqlite</code> and logged to the local outbox preview folder.
+        Submit pack quantities and institution details for a tailored quotation in this preview workspace.
       </p>
       <WholesaleForm />
     </section>

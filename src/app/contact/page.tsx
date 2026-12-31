@@ -20,7 +20,7 @@ export default function ContactPage() {
             Contact & callback
           </h1>
           <p className="mt-4 text-base leading-relaxed text-indigo-muted">
-            Submissions persist inside SQLite and generate confirmation previews in <code className="font-mono">storage/outbox/</code>. No external email or WhatsApp message is dispatched in demo mode.
+            Enquiries are logged to this preview workspace for desk review. No external email or WhatsApp message is dispatched.
           </p>
           <dl className="mt-6 space-y-4 border-t border-rule pt-6 text-base">
             <div>
